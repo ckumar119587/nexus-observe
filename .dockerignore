@@ -1,0 +1,55 @@
+# Private environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated data and execution evidence
+data/generated/
+evidence/
+logs/
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.backup*
+*.bak
+
+# Frontend
+node_modules/
+dist/
+
+# Private interview documents
+private/
+interview/
+*.pptx
+*.docx
+*.pdf
+
+# Local IDE configuration
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+.git/
+.github/
