@@ -1,0 +1,180 @@
+{
+  "rules": [
+    {
+      "runbook": "CASCADE-01",
+      "requires": [
+        [
+          "syn-db",
+          "duration.high"
+        ],
+        [
+          "syn-processor",
+          "log.upstream_timeout"
+        ],
+        [
+          "syn-lab",
+          "span.error"
+        ],
+        [
+          "syn-delivery",
+          "event.delivery_delay"
+        ]
+      ],
+      "links": [
+        [
+          "syn-delivery",
+          "syn-lab"
+        ],
+        [
+          "syn-lab",
+          "syn-processor"
+        ],
+        [
+          "syn-processor",
+          "syn-db"
+        ]
+      ],
+      "hypothesis": "Database delay may contribute to the processing timeout and delivery delay on this request."
+    },
+    {
+      "runbook": "DB-01",
+      "requires": [
+        [
+          "syn-db",
+          "duration.high"
+        ],
+        [
+          "syn-db",
+          "log.slow_query"
+        ]
+      ],
+      "links": [],
+      "hypothesis": "A slow database operation may account for the observed latency."
+    },
+    {
+      "runbook": "LAB-01",
+      "same_span": true,
+      "requires": [
+        [
+          "syn-lab",
+          "event.request_timeout"
+        ],
+        [
+          "syn-lab",
+          "span.error"
+        ]
+      ],
+      "links": [],
+      "hypothesis": "The timed-out laboratory request may explain the failed API span."
+    },
+    {
+      "runbook": "EDGE-01",
+      "requires": [
+        [
+          "syn-edge",
+          "packet_loss.high"
+        ],
+        [
+          "syn-edge",
+          "event.link_down"
+        ]
+      ],
+      "links": [],
+      "hypothesis": "Loss of gateway connectivity may explain packet loss during this check."
+    }
+  ],
+  "fallback": "REVIEW-01",
+  "runbooks": {
+    "DB-01": {
+      "id": "DB-01",
+      "owner": "demo-data",
+      "preconditions": [
+        "syn-db / duration.high",
+        "syn-db / log.slow_query"
+      ],
+      "steps": [
+        "Read the incident ledger and scoped MELT records.",
+        "Resolve parent spans, dependencies and ownership.",
+        "Compare the cited signals and inspect missing or conflicting evidence."
+      ],
+      "action_id": "sample-db",
+      "proposed_action": "Generate isolated database performance samples.",
+      "approval_required": true,
+      "verification": "Four database signals with duration below 500 ms and no active fault code.",
+      "rollback": "Keep the original batch. Retain an unsuccessful sample separately and refer it to the owner."
+    },
+    "LAB-01": {
+      "id": "LAB-01",
+      "owner": "demo-lab",
+      "preconditions": [
+        "syn-lab / event.request_timeout",
+        "syn-lab / span.error"
+      ],
+      "steps": [
+        "Read the incident ledger and scoped MELT records.",
+        "Resolve parent spans, dependencies and ownership.",
+        "Compare the cited signals and inspect missing or conflicting evidence."
+      ],
+      "action_id": "sample-lab",
+      "proposed_action": "Generate isolated laboratory API request samples.",
+      "approval_required": true,
+      "verification": "Four laboratory API signals with a successful span and no active timeout or other detection.",
+      "rollback": "Keep the original batch. Retain an unsuccessful sample separately and refer it to the owner."
+    },
+    "EDGE-01": {
+      "id": "EDGE-01",
+      "owner": "demo-edge",
+      "preconditions": [
+        "syn-edge / packet_loss.high",
+        "syn-edge / event.link_down"
+      ],
+      "steps": [
+        "Read the incident ledger and scoped MELT records.",
+        "Resolve parent spans, dependencies and ownership.",
+        "Compare the cited signals and inspect missing or conflicting evidence."
+      ],
+      "action_id": "sample-edge",
+      "proposed_action": "Generate isolated edge connectivity samples.",
+      "approval_required": true,
+      "verification": "Four gateway signals with packet loss below 20% and no active link fault or other detection.",
+      "rollback": "Keep the original batch. Retain an unsuccessful sample separately and refer it to the owner."
+    },
+    "CASCADE-01": {
+      "id": "CASCADE-01",
+      "owner": "demo-diagnostics",
+      "preconditions": [
+        "syn-db / duration.high",
+        "syn-processor / log.upstream_timeout",
+        "syn-lab / span.error",
+        "syn-delivery / event.delivery_delay"
+      ],
+      "steps": [
+        "Read the incident ledger and scoped MELT records.",
+        "Resolve parent spans, dependencies and ownership.",
+        "Check each required trace edge against the configured dependency."
+      ],
+      "action_id": null,
+      "proposed_action": "Review the cross-service request with the modeled service owners.",
+      "approval_required": true,
+      "verification": "Collect independent evidence at each implicated service before proposing an intervention.",
+      "rollback": "Keep the review open and preserve the original evidence."
+    },
+    "REVIEW-01": {
+      "id": "REVIEW-01",
+      "owner": "demo-triage",
+      "preconditions": [
+        "An unmatched signature, conflict or evidence gap requires review."
+      ],
+      "steps": [
+        "Read the incident ledger and scoped MELT records.",
+        "Resolve parent spans, dependencies and ownership.",
+        "Compare the cited signals and inspect missing or conflicting evidence."
+      ],
+      "action_id": null,
+      "proposed_action": "Request independent corroboration and confirm ownership.",
+      "approval_required": true,
+      "verification": "Resolve evidence gaps and obtain an owner-reviewed explanation.",
+      "rollback": "Keep the review open and preserve the original evidence."
+    }
+  }
+}

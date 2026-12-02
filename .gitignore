@@ -8,6 +8,14 @@
 *.p12
 credentials*
 secrets/
+.aws/
+.ssh/
+.gnupg/
+*.ppk
+id_rsa
+id_ed25519
+service-account*.json
+application_default_credentials.json
 
 # Python
 __pycache__/
@@ -29,6 +37,10 @@ logs/
 *.sqlite-*
 *.sqlite3
 *.sqlite3-*
+*-journal
+*-wal
+*-shm
+*.journal
 *.backup*
 *.bak
 

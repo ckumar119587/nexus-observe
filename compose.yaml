@@ -1,0 +1,17 @@
+name: nexus-observe
+services:
+  console:
+    image: nexus-observe:phase3
+    pull_policy: never
+    ports:
+      - "127.0.0.1:8093:8093"
+    volumes:
+      - evidence:/app/data/generated
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+volumes:
+  evidence:
+    name: nexus-observe-phase3-evidence

@@ -1,0 +1,27 @@
+{
+  "services": {
+    "syn-patient": {"name": "Patient services", "platform": "Azure", "owner": "demo-access"},
+    "syn-delivery": {"name": "Diagnostic result delivery", "platform": "AWS", "owner": "demo-diagnostics"},
+    "syn-lab": {"name": "Laboratory API", "platform": "Azure", "owner": "demo-lab"},
+    "syn-processor": {"name": "Result processing service", "platform": "GCP", "owner": "demo-processing"},
+    "syn-db": {"name": "Database service", "platform": "On-premises Oracle", "owner": "demo-data"},
+    "syn-host": {"name": "Oracle infrastructure host", "platform": "On-premises Oracle", "owner": "demo-infrastructure"},
+    "syn-network": {"name": "Site network", "platform": "On-premises Oracle", "owner": "demo-network"},
+    "syn-edge": {"name": "Edge gateway", "platform": "Medical edge", "owner": "demo-edge"},
+    "syn-crm": {"name": "Account workflow", "platform": "Salesforce", "owner": "demo-accounts"},
+    "syn-hr": {"name": "Workforce workflow", "platform": "Workday", "owner": "demo-workforce"},
+    "syn-issues": {"name": "Issue workflow", "platform": "Jira", "owner": null}
+  },
+  "dependencies": {
+    "syn-patient": ["syn-delivery"],
+    "syn-delivery": ["syn-lab"],
+    "syn-lab": ["syn-processor", "syn-edge"],
+    "syn-processor": ["syn-db"],
+    "syn-db": ["syn-host"],
+    "syn-edge": ["syn-network"],
+    "syn-host": [],
+    "syn-network": [],
+    "syn-crm": [],
+    "syn-hr": []
+  }
+}

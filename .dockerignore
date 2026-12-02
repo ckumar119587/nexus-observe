@@ -1,55 +1,29 @@
-# Private environment configuration
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.pfx
-*.p12
-credentials*
-secrets/
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Generated data and execution evidence
-data/generated/
-evidence/
-logs/
-*.log
-*.db
-*.db-*
-*.sqlite
-*.sqlite-*
-*.sqlite3
-*.sqlite3-*
-*.backup*
-*.bak
-
-# Frontend
-node_modules/
-dist/
-
-# Private interview documents
-private/
-interview/
-*.pptx
-*.docx
-*.pdf
-
-# Local IDE configuration
-.vscode/
-.idea/
-
-# Operating system
-.DS_Store
-Thumbs.db
-
-.git/
-.github/
+# Deny by default. Only these release inputs enter the image build context.
+**
+!.dockerignore
+!Dockerfile
+!config/investigation.json
+!config/topology.json
+!src/__init__.py
+!src/console.py
+!src/correlation/__init__.py
+!src/correlation/pipeline.py
+!src/demo.py
+!src/drio/__init__.py
+!src/drio/investigation.py
+!src/drio/operational_events.py
+!src/drio/topology.py
+!src/economics.py
+!src/investigation/__init__.py
+!src/investigation/journal.py
+!src/investigation/operations.py
+!src/investigation/recovery.py
+!src/investigation/tools.py
+!src/operations.py
+!src/telemetry/__init__.py
+!src/telemetry/contract.py
+!src/telemetry/fixtures.py
+!web/console.css
+!web/console.js
+!web/index.html
+!web/system.svg

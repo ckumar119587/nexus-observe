@@ -1,0 +1,9 @@
+{
+  "A": [],
+  "B": [{"fixture/B/syn-db/metric": "duration.high", "fixture/B/syn-db/log": "log.slow_query"}],
+  "C": [{"fixture/C/syn-lab/event": "event.request_timeout", "fixture/C/syn-lab/trace": "span.error"}],
+  "D": [{"fixture/D/syn-edge/metric": "packet_loss.high", "fixture/D/syn-edge/event": "event.link_down"}],
+  "E": [{"fixture/E/syn-db/metric": "duration.high", "fixture/E/syn-processor/log": "log.upstream_timeout",
+         "fixture/E/syn-lab/trace": "span.error", "fixture/E/syn-delivery/event": "event.delivery_delay"}],
+  "F": [{"fixture/F/syn-db/metric": "duration.high"}, {"fixture/F/syn-hr/event": "event.job_failed"}]
+}
